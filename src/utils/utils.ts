@@ -25,6 +25,7 @@ type Metadata = {
   order?: number;
   stack?: string[];
   metrics?: { value: string; label: string }[];
+  highlights?: string[];
 };
 
 import { notFound } from "next/navigation";
@@ -60,6 +61,7 @@ function readMDXFile(filePath: string) {
     order: data.order,
     stack: data.stack || [],
     metrics: data.metrics || [],
+    highlights: data.highlights || [],
   };
 
   return { metadata, content };

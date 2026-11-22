@@ -205,7 +205,7 @@ function Letters({ text, from = 0 }: { text: string; from?: number }) {
   return (
     <>
       {[...text].map((ch, i) => (
-        <span className="ch" key={i} aria-hidden="true" style={{ "--i": from + i } as CSSProperties}>
+        <span className="fo-ch" key={i} aria-hidden="true" style={{ "--i": from + i } as CSSProperties}>
           {ch}
         </span>
       ))}

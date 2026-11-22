@@ -1,8 +1,6 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import { MetricValue } from "@/components/request/ui";
 import { ProjectArt } from "@/components/request/ProjectArt";
 
@@ -17,13 +15,15 @@ export type FolioProject = {
   stack: string[];
   metrics: { value: string; label: string }[];
   flow: string[];
+  highlights: string[];
+  shots: string[];
   link: string;
   source: string;
 };
 
 /**
- * Projects as folders. Hovering one pulls its papers up (a headline number and the stack).
- * Opening one scrolls to a case-study panel that sits as its own section under the grid.
+ * Projects as folders. Opening one shows its case card: the text scrolls on the left, while the title and the
+ * project's real image or animation stay in view on the right until the card ends.
  */
 export function ProjectIndex({ projects }: { projects: FolioProject[] }) {
   const [open, setOpen] = useState<string | null>(null);
@@ -92,30 +92,56 @@ export function ProjectIndex({ projects }: { projects: FolioProject[] }) {
       <div id="fo-case" ref={panel} className={`fo-case ${current ? "open" : ""}`} aria-hidden={!current}>
         <div className="fo-case-inner">
           {current && (
-            <article className="fo-case-body" style={{ "--c": "var(--c1)" } as CSSProperties}>
-              <div className="fo-case-bar">
-                <span className="mono">Case study · {current.role}</span>
-                <button className="fo-case-x mono" onClick={() => setOpen(null)}>
-                  close ×
-                </button>
-              </div>
-              <div className="fo-case-top">
-                <div className="fo-case-art">
-                  <ProjectArt slug={current.slug} title={current.title} image={current.image} />
-                </div>
-                <div>
-                  <h3 className="fo-case-title">{current.title}</h3>
-                  <p className="fo-sum">{current.summary}</p>
-                  <div className="fo-metrics">
-                    {current.metrics.map((m, k) => (
-                      <div key={`${m.label}-${k}`}>
-                        <b>
-                          <MetricValue value={m.value} />
-                        </b>
-                        <span>{m.label}</span>
-                      </div>
-                    ))}
+            <article className="fo-case-body">
+              <div className="fo-case-grid">
+                <aside className="fo-case-side">
+                  <div className="fo-case-bar">
+                    <span className="mono">Case study · {current.role}</span>
+                    <button className="fo-case-x mono" onClick={() => setOpen(null)}>
+                      close ×
+                    </button>
                   </div>
+                  <h3 className="fo-case-title">{current.title}</h3>
+                  <div className="fo-case-media" data-art-host>
+                    {current.shots.length > 0 ? (
+                      <div className="fo-shots">
+                        {current.shots.map((s, k) => (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img key={s} src={s} alt={`${current.title} screenshot ${k + 1}`} loading="lazy" />
+                        ))}
+                      </div>
+                    ) : (
+                      <ProjectArt slug={current.slug} title={current.title} image={current.image} />
+                    )}
+                  </div>
+                </aside>
+
+                <div className="fo-case-text">
+                  <p className="fo-sum">{current.summary}</p>
+                  <ul className="fo-points">
+                    {current.highlights.map((h) => (
+                      <li key={h}>{h}</li>
+                    ))}
+                  </ul>
+                  {current.metrics.length > 0 && (
+                    <div className="fo-metrics">
+                      {current.metrics.map((m, k) => (
+                        <div key={`${m.label}-${k}`}>
+                          <b>
+                            <MetricValue value={m.value} />
+                          </b>
+                          <span>{m.label}</span>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                  {current.flow.length > 0 && (
+                    <ol className="fo-flow" aria-label="How it works">
+                      {current.flow.map((f, k) => (
+                        <li key={`${f}-${k}`}>{f}</li>
+                      ))}
+                    </ol>
+                  )}
                   <div className="chips">
                     {current.stack.map((s, k) => (
                       <span className="chip" key={`${s}-${k}`}>
@@ -124,7 +150,6 @@ export function ProjectIndex({ projects }: { projects: FolioProject[] }) {
                     ))}
                   </div>
                   <div className="fo-links">
-                    <Link href={`/work/${current.slug}`}>Full write-up →</Link>
                     {current.link && (
                       <a href={current.link} target="_blank" rel="noopener noreferrer">
                         Live site ↗<span className="sr"> (opens in a new tab)</span>
@@ -132,7 +157,7 @@ export function ProjectIndex({ projects }: { projects: FolioProject[] }) {
                     )}
                     {current.source && (
                       <a href={current.source} target="_blank" rel="noopener noreferrer">
-                        Source ↗<span className="sr"> (opens in a new tab)</span>
+                        Source code ↗<span className="sr"> (opens in a new tab)</span>
                       </a>
                     )}
                   </div>

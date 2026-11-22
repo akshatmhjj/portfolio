@@ -139,12 +139,12 @@ const about: About = {
       {
         value: "10",
         label: "career roles mapped on Code Journey",
-        href: "/work/code-journey",
+        href: "/#work",
       },
       {
         value: "92.9%",
         label: "correct refusals on unanswerable questions in Grounded",
-        href: "/work/rag-chatbot",
+        href: "/#work",
       },
     ],
   },

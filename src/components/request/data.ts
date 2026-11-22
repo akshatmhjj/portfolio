@@ -30,6 +30,13 @@ export const PROJECT_META: Record<
     badgeColor: "var(--c1)",
     flow: ["Documents", "Chunk + embed", "Retrieve", "Guard", "Answer or refuse"],
   },
+  "chai-bill": {
+    layer: "data",
+    role: "Shared expense ledger for housemates",
+    badge: "open source",
+    badgeColor: "var(--c1)",
+    flow: ["Add expense", "Split: equal, exact or %", "Balances recomputed", "Settle via UPI"],
+  },
   "code-journey": {
     layer: "ai",
     role: "Role-based career map + AI guide",

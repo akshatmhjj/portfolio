@@ -1,0 +1,35 @@
+---
+title: "Chai Bill"
+publishedAt: "2026-11-20"
+order: 4
+summary: "The shared ledger for housemates: split expenses, settle up over UPI and keep a shopping list. Privacy is enforced in Postgres, not just hidden in the UI."
+images:
+  - "/images/projects/chai-bill/home.png"
+  - "/images/projects/chai-bill/add-expense.png"
+  - "/images/projects/chai-bill/balances.png"
+image: "/images/projects/chai-bill/cover.png"
+stack: ["Next.js 15", "TypeScript", "Supabase", "Postgres RLS", "Tailwind CSS"]
+metrics:
+  - value: "129"
+    label: "automated test cases"
+  - value: "15"
+    label: "people per shared nest"
+  - value: "0"
+    label: "floating-point money: integer paise only"
+link: "https://chai-bill.vercel.app/"
+source: "https://github.com/akshatmhjj/chai-bill"
+highlights:
+  - "Equal, exact and percentage splits, with leftover paise going to the payer"
+  - "Privacy enforced by Postgres row-level security, not just the UI"
+  - "A shared shopping list and activity feed that update live"
+---
+
+## Overview
+
+Chai Bill splits shared costs for flatmates in rupees. Every amount is stored as integer paise, so a split never leaks a paisa: the leftover goes to the payer. Personal expenses are visible only to their creator, enforced by row-level security in the database.
+
+## What it does
+
+- Splits equally, by exact amounts or by percentage, with a live preview.
+- Settles up with partial payments, recorded with a UPI reference.
+- Keeps a shared shopping list and an activity feed that updates in real time.

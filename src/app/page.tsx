@@ -40,6 +40,8 @@ export default function Home() {
       flow: meta?.flow ?? [],
       link: m.link || "",
       source: m.source || "",
+      highlights: m.highlights || [],
+      shots: m.images || [],
     };
   });
 
